@@ -1,0 +1,324 @@
+<!doctype html>
+<html lang="en" class="h-full">
+ <head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Drama Performance Review</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="/_sdk/data_sdk.js"></script>
+  <script src="/_sdk/element_sdk.js"></script>
+  <style>
+    body {
+      box-sizing: border-box;
+    }
+    
+    @import url('https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&display=swap');
+    
+    * {
+      font-family: 'Quicksand', sans-serif;
+    }
+    
+    .star-rating {
+      display: flex;
+      gap: 8px;
+      flex-direction: row-reverse;
+      justify-content: flex-end;
+    }
+    
+    .star-rating input {
+      display: none;
+    }
+    
+    .star-rating label {
+      cursor: pointer;
+      font-size: 32px;
+      color: #ffc0cb;
+      transition: all 0.2s ease;
+    }
+    
+    .star-rating label:hover,
+    .star-rating label:hover ~ label,
+    .star-rating input:checked ~ label {
+      color: #ff1493;
+      transform: scale(1.1);
+    }
+    
+    .rating-container {
+      background: linear-gradient(135deg, #fff5f7 0%, #ffe4e9 100%);
+      border-radius: 16px;
+      padding: 20px;
+      margin-bottom: 24px;
+      border: 2px solid #ffb6c1;
+    }
+    
+    .form-container {
+      background: linear-gradient(135deg, #ffffff 0%, #fff0f5 100%);
+      border-radius: 24px;
+      box-shadow: 0 20px 60px rgba(255, 20, 147, 0.15);
+      padding: 40px;
+      max-width: 600px;
+      margin: 0 auto;
+    }
+    
+    .success-message {
+      background: linear-gradient(135deg, #ff69b4 0%, #ff1493 100%);
+      color: white;
+      padding: 16px 24px;
+      border-radius: 12px;
+      margin-bottom: 24px;
+      box-shadow: 0 4px 16px rgba(255, 20, 147, 0.3);
+      animation: slideDown 0.3s ease;
+    }
+    
+    @keyframes slideDown {
+      from {
+        opacity: 0;
+        transform: translateY(-20px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+    
+    .spinner {
+      border: 3px solid #ffc0cb;
+      border-top: 3px solid #ff1493;
+      border-radius: 50%;
+      width: 20px;
+      height: 20px;
+      animation: spin 0.8s linear infinite;
+      display: inline-block;
+      margin-right: 8px;
+    }
+    
+    @keyframes spin {
+      0% { transform: rotate(0deg); }
+      100% { transform: rotate(360deg); }
+    }
+  </style>
+  <style>@view-transition { navigation: auto; }</style>
+ </head>
+ <body class="h-full">
+  <div class="w-full h-full overflow-auto" style="background: linear-gradient(135deg, #ffb6c1 0%, #ff69b4 50%, #ff1493 100%);">
+   <div class="min-h-full py-12 px-4">
+    <div class="form-container">
+     <h1 id="page-title" class="text-4xl font-bold text-center mb-2" style="color: #ff1493;">Drama Performance Review</h1>
+     <p class="text-center mb-8" style="color: #ff69b4;">Share your thoughts on the performance</p>
+     <div id="success-message" class="success-message" style="display: none;">
+      <p class="font-semibold text-center">✨ Review submitted successfully!</p>
+     </div>
+     <form id="review-form">
+      <div class="mb-6"><label for="drama-title" class="block text-sm font-semibold mb-2" style="color: #ff1493;">Drama Title</label> <input type="text" id="drama-title" required placeholder="Enter the drama title" class="w-full px-4 py-3 rounded-lg border-2 focus:outline-none focus:ring-2 transition-all" style="border-color: #ffb6c1; background: #ffffff; color: #333333;">
+      </div>
+      <div class="rating-container"><label class="block text-sm font-semibold mb-3" style="color: #ff1493;">Story Rating</label>
+       <div class="star-rating" id="story-rating"><input type="radio" name="story" id="story-5" value="5" required> <label for="story-5">★</label> <input type="radio" name="story" id="story-4" value="4"> <label for="story-4">★</label> <input type="radio" name="story" id="story-3" value="3"> <label for="story-3">★</label> <input type="radio" name="story" id="story-2" value="2"> <label for="story-2">★</label> <input type="radio" name="story" id="story-1" value="1"> <label for="story-1">★</label>
+       </div>
+      </div>
+      <div class="rating-container"><label class="block text-sm font-semibold mb-3" style="color: #ff1493;">Acting Rating</label>
+       <div class="star-rating" id="acting-rating"><input type="radio" name="acting" id="acting-5" value="5" required> <label for="acting-5">★</label> <input type="radio" name="acting" id="acting-4" value="4"> <label for="acting-4">★</label> <input type="radio" name="acting" id="acting-3" value="3"> <label for="acting-3">★</label> <input type="radio" name="acting" id="acting-2" value="2"> <label for="acting-2">★</label> <input type="radio" name="acting" id="acting-1" value="1"> <label for="acting-1">★</label>
+       </div>
+      </div>
+      <div class="rating-container"><label class="block text-sm font-semibold mb-3" style="color: #ff1493;">Message Rating</label>
+       <div class="star-rating" id="message-rating"><input type="radio" name="message" id="message-5" value="5" required> <label for="message-5">★</label> <input type="radio" name="message" id="message-4" value="4"> <label for="message-4">★</label> <input type="radio" name="message" id="message-3" value="3"> <label for="message-3">★</label> <input type="radio" name="message" id="message-2" value="2"> <label for="message-2">★</label> <input type="radio" name="message" id="message-1" value="1"> <label for="message-1">★</label>
+       </div>
+      </div>
+      <div class="mb-6"><label for="comment" class="block text-sm font-semibold mb-2" style="color: #ff1493;">Comment</label> <textarea id="comment" rows="4" required placeholder="Share your detailed thoughts about the performance..." class="w-full px-4 py-3 rounded-lg border-2 focus:outline-none focus:ring-2 transition-all resize-none" style="border-color: #ffb6c1; background: #ffffff; color: #333333;"></textarea>
+      </div><button type="submit" id="submit-btn" class="w-full py-4 rounded-lg font-bold text-lg transition-all transform hover:scale-105 hover:shadow-xl" style="background: linear-gradient(135deg, #ff69b4 0%, #ff1493 100%); color: white;"> <span id="submit-text">Submit Review</span> </button>
+     </form>
+    </div>
+   </div>
+  </div>
+  <script>
+    const defaultConfig = {
+      page_title: "Drama Performance Review",
+      form_heading: "Share your thoughts on the performance",
+      submit_button_text: "Submit Review",
+      background_gradient_start: "#ffb6c1",
+      background_gradient_middle: "#ff69b4",
+      background_gradient_end: "#ff1493",
+      card_background: "#ffffff",
+      primary_color: "#ff1493",
+      accent_color: "#ff69b4",
+      font_family: "Quicksand"
+    };
+
+    let reviewData = [];
+
+    const dataHandler = {
+      onDataChanged(data) {
+        reviewData = data;
+      }
+    };
+
+    async function initializeApp() {
+      if (window.dataSdk) {
+        const initResult = await window.dataSdk.init(dataHandler);
+        if (!initResult.isOk) {
+          console.error("Failed to initialize data SDK");
+        }
+      }
+
+      if (window.elementSdk) {
+        await window.elementSdk.init({
+          defaultConfig,
+          onConfigChange: async (config) => {
+            document.getElementById('page-title').textContent = config.page_title || defaultConfig.page_title;
+            document.getElementById('submit-text').textContent = config.submit_button_text || defaultConfig.submit_button_text;
+            
+            const bgGradientStart = config.background_gradient_start || defaultConfig.background_gradient_start;
+            const bgGradientMiddle = config.background_gradient_middle || defaultConfig.background_gradient_middle;
+            const bgGradientEnd = config.background_gradient_end || defaultConfig.background_gradient_end;
+            document.querySelector('.w-full.h-full.overflow-auto').style.background = 
+              `linear-gradient(135deg, ${bgGradientStart} 0%, ${bgGradientMiddle} 50%, ${bgGradientEnd} 100%)`;
+            
+            const primaryColor = config.primary_color || defaultConfig.primary_color;
+            const accentColor = config.accent_color || defaultConfig.accent_color;
+            
+            document.getElementById('page-title').style.color = primaryColor;
+            document.querySelectorAll('label').forEach(label => {
+              label.style.color = primaryColor;
+            });
+            
+            const submitBtn = document.getElementById('submit-btn');
+            submitBtn.style.background = `linear-gradient(135deg, ${accentColor} 0%, ${primaryColor} 100%)`;
+            
+            const fontFamily = config.font_family || defaultConfig.font_family;
+            document.body.style.fontFamily = `'${fontFamily}', sans-serif`;
+          },
+          mapToCapabilities: (config) => ({
+            recolorables: [
+              {
+                get: () => config.background_gradient_start || defaultConfig.background_gradient_start,
+                set: (value) => {
+                  config.background_gradient_start = value;
+                  window.elementSdk.setConfig({ background_gradient_start: value });
+                }
+              },
+              {
+                get: () => config.background_gradient_middle || defaultConfig.background_gradient_middle,
+                set: (value) => {
+                  config.background_gradient_middle = value;
+                  window.elementSdk.setConfig({ background_gradient_middle: value });
+                }
+              },
+              {
+                get: () => config.background_gradient_end || defaultConfig.background_gradient_end,
+                set: (value) => {
+                  config.background_gradient_end = value;
+                  window.elementSdk.setConfig({ background_gradient_end: value });
+                }
+              },
+              {
+                get: () => config.primary_color || defaultConfig.primary_color,
+                set: (value) => {
+                  config.primary_color = value;
+                  window.elementSdk.setConfig({ primary_color: value });
+                }
+              },
+              {
+                get: () => config.accent_color || defaultConfig.accent_color,
+                set: (value) => {
+                  config.accent_color = value;
+                  window.elementSdk.setConfig({ accent_color: value });
+                }
+              }
+            ],
+            borderables: [],
+            fontEditable: {
+              get: () => config.font_family || defaultConfig.font_family,
+              set: (value) => {
+                config.font_family = value;
+                window.elementSdk.setConfig({ font_family: value });
+              }
+            },
+            fontSizeable: undefined
+          }),
+          mapToEditPanelValues: (config) => new Map([
+            ["page_title", config.page_title || defaultConfig.page_title],
+            ["form_heading", config.form_heading || defaultConfig.form_heading],
+            ["submit_button_text", config.submit_button_text || defaultConfig.submit_button_text]
+          ])
+        });
+      }
+    }
+
+    document.getElementById('review-form').addEventListener('submit', async function(e) {
+      e.preventDefault();
+      
+      if (reviewData.length >= 999) {
+        showMessage("Maximum limit of 999 reviews reached. Please delete some reviews first.", true);
+        return;
+      }
+      
+      const submitBtn = document.getElementById('submit-btn');
+      const submitText = document.getElementById('submit-text');
+      
+      submitBtn.disabled = true;
+      submitText.innerHTML = '<span class="spinner"></span>Submitting...';
+      
+      const dramaTitle = document.getElementById('drama-title').value;
+      const storyRating = parseInt(document.querySelector('input[name="story"]:checked').value);
+      const actingRating = parseInt(document.querySelector('input[name="acting"]:checked').value);
+      const messageRating = parseInt(document.querySelector('input[name="message"]:checked').value);
+      const comment = document.getElementById('comment').value;
+      
+      const reviewEntry = {
+        drama_title: dramaTitle,
+        story_rating: storyRating,
+        acting_rating: actingRating,
+        message_rating: messageRating,
+        comment: comment,
+        submitted_at: new Date().toISOString()
+      };
+      
+      // Fetch POST ke server Anda
+      try {
+        await fetch(" https://script.google.com/macros/s/AKfycbya4U4w8F2C_2hKUbeyhIBtFI14_HBvQK7wGbQLkjNI5CqZs4pD-Q5pBqwXKifKrJAN/exec", {
+          method: "POST",
+          body: JSON.stringify({
+            judul: dramaTitle,
+            alur: storyRating,
+            akting: actingRating,
+            pesan: messageRating,
+            komentar: comment
+          })
+        });
+      } catch (error) {
+        console.error("Fetch error:", error);
+      }
+      
+      if (window.dataSdk) {
+        const result = await window.dataSdk.create(reviewEntry);
+        
+        if (result.isOk) {
+          showMessage("✨ Review submitted successfully!");
+          document.getElementById('review-form').reset();
+        } else {
+          showMessage("Failed to submit review. Please try again.", true);
+        }
+      }
+      
+      submitBtn.disabled = false;
+      submitText.textContent = window.elementSdk?.config?.submit_button_text || defaultConfig.submit_button_text;
+    });
+
+    function showMessage(message, isError = false) {
+      const messageEl = document.getElementById('success-message');
+      messageEl.querySelector('p').textContent = message;
+      if (isError) {
+        messageEl.style.background = 'linear-gradient(135deg, #ff6b6b 0%, #ee5a6f 100%)';
+      } else {
+        messageEl.style.background = 'linear-gradient(135deg, #ff69b4 0%, #ff1493 100%)';
+      }
+      messageEl.style.display = 'block';
+      
+      setTimeout(() => {
+        messageEl.style.display = 'none';
+      }, 3000);
+    }
+
+    initializeApp();
+  </script>
+ <script>(function(){function c(){var b=a.contentDocument||a.contentWindow.document;if(b){var d=b.createElement('script');d.innerHTML="window.__CF$cv$params={r:'9c56d47990689c77',t:'MTc2OTY2OTc5MC4wMDAwMDA='};var a=document.createElement('script');a.nonce='';a.src='/cdn-cgi/challenge-platform/scripts/jsd/main.js';document.getElementsByTagName('head')[0].appendChild(a);";b.getElementsByTagName('head')[0].appendChild(d)}}if(document.body){var a=document.createElement('iframe');a.height=1;a.width=1;a.style.position='absolute';a.style.top=0;a.style.left=0;a.style.border='none';a.style.visibility='hidden';document.body.appendChild(a);if('loading'!==document.readyState)c();else if(window.addEventListener)document.addEventListener('DOMContentLoaded',c);else{var e=document.onreadystatechange||function(){};document.onreadystatechange=function(b){e(b);'loading'!==document.readyState&&(document.onreadystatechange=e,c())}}}})();</script></body>
+</html>
